@@ -34,8 +34,8 @@
             &.sai-content-grid--kpi{
                 display: grid;
                 grid-template-columns: repeat(4, 1fr);
-                .kpi-card{
-                    .kpi-card__body{
+                .sai-kpi-card{
+                    .sai-kpi-card__body{
                         display: flex;
                         flex-direction: row;
                         padding: calc(4 * var(--space));
@@ -43,29 +43,29 @@
                         background: var(--color-bg-surface);
                         border: 1px solid var(--color-border);
                         border-radius: var(--radius-sm);
-                        .kpi-card__box{
+                        .sai-kpi-card__box{
                             display: flex;
                             flex-wrap: wrap;
                             min-width: 0;
                             flex: 1;
                         }
-                        .kpi-card__mark{
+                        .sai-kpi-card__mark{
                             width: 50px;
                             margin-right: calc(2*var(--space));
                         }
-                        .kpi-card__content{
+                        .sai-kpi-card__content{
                             display: flex;
                             flex-direction: column;
                             align-items: flex-start;
                             justify-content: center;
                             gap: calc(1 * var(--space));
-                            .kpi-card__label{
+                            .sai-kpi-card__label{
                                 display: block;
                                 font-size: var(--font-size-md);
                                 font-weight: var(--font-weight-medium);
                                 color: var(--color-text-secondary);
                             }
-                            .kpi-card__value{
+                            .sai-kpi-card__value{
                                 display: block;
                                 font-size: var(--font-size-2xl);
                                 font-weight: var(--font-weight-bold);
@@ -73,7 +73,7 @@
                                 line-height: 1;
                             }
                         }
-                        .kpi-card__meta{
+                        .sai-kpi-card__meta{
                             display: flex;
                             flex-direction: column;
                             min-width: 100px;
@@ -85,7 +85,7 @@
                             font-weight: var(--font-weight-medium);
                             padding-top: calc(3 * var(--space));
                         }
-                        .kpi-card__chart{
+                        .sai-kpi-card__chart{
                             max-width: 75px;
                             min-height: 70px;
                             height: 70px;
@@ -240,14 +240,75 @@
                     }
                 }
             }
+            .sai-content__body--line{
+                .sai-card__content{
+                    flex: 1;
+                    .sai-chart--line{
+                        height: 100%;
+                    }
+                }
+                canvas{
+                    height: 100%;
+                }
+            }
+            .sai-content__body--doughnuts{
+                .sai-chart--doughnut{
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    gap: calc(4*var(--space));
+                    .sai-chart{
+                        max-width: 180px;
+                    }
+                    .sai-chart-legend {
+                        display: flex;
+                        flex-direction: column;
+                        flex: 1;
+                        gap: calc(2*var(--space));
+                        min-width: 0;
+                        margin: 0;
+                        padding: 0;
+                        list-style: none;
+                        .sai-chart-legend__item {
+                            display: flex;
+                            flex-direction: column;
+                        }
+                        .sai-chart-legend__info {
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                        }
+                        .sai-chart-legend__name {
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                            font-size: 14px;
+                            font-weight: 500;
+                        }
+                        .sai-chart-legend__color {
+                            flex-shrink: 0;
+                            width: 10px;
+                            height: 10px;
+                            border-radius: 50%;
+                        }
+                        .sai-chart-legend__percent {
+                            flex-shrink: 0;
+                            font-size: 14px;
+                            font-weight: 600;
+                        }
+                        .sai-chart-legend__requests {
+                            padding-left: 18px;
+                            font-size: 12px;
+                            color: var(--color-text-secondary, #64748b);
+                        }
+                    }
+                }
+            }
+
         }
     }
 }
             
-        
-
-
-        
                 .sai-content-card__list{
                     display: grid;
                     min-height: 0;
@@ -369,3 +430,266 @@
                         }
                     }
                 }
+
+
+
+
+
+/* *********************************
+ * Analytics Request Types
+ * ********************************* */
+
+/* 항목 간격 */
+.js-analytics-usage-request-types .sai-progress__sub + .sai-progress__sub {
+    margin-top: 12px;
+}
+
+/* 아이콘 / 유형명 / 프로그레스 바 / 요청 수 / 비율 */
+.js-analytics-usage-request-types .sai-progress__sub--box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: calc(3*var(--space));
+}
+
+/* 아이콘 영역 */
+.js-analytics-usage-request-types .sai-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+}
+
+/* 유형명 */
+.js-analytics-usage-request-types .sai-progress__model {
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* 프로그레스 바 배경 */
+.js-analytics-usage-request-types .sai-progress__track {
+    position: relative;
+    width: 100%;
+    height: 16px;
+    background-color: rgba(150, 153, 162, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* 프로그레스 바 */
+.js-analytics-usage-request-types .sai-progress__bar {
+    width: var(--progress, 0%);
+    height: 100%;
+    border-radius: 4px;
+    background: var(--request-color);
+    transition: width 0.4s ease;
+}
+
+/* 요청 수 및 비율 */
+.js-analytics-usage-request-types .sai-progress__count,
+.js-analytics-usage-request-types .sai-progress__model-percent {
+    font-size: 13px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* 요청 수 */
+.js-analytics-usage-request-types .sai-progress__count {
+    font-weight: 600;
+}
+
+/* 비율 */
+.js-analytics-usage-request-types .sai-progress__model-percent {
+    color: #9699a2;
+}
+
+/* 유형별 프로그레스 바 색상 */
+.js-analytics-usage-request-types [data-type="chat"] {
+    --request-color: linear-gradient(90deg, #773df9, #a78bfa);
+}
+
+.js-analytics-usage-request-types [data-type="image"] {
+    --request-color: linear-gradient(90deg, #5998ff, #93c5fd);
+}
+
+.js-analytics-usage-request-types [data-type="code"] {
+    --request-color: linear-gradient(90deg, #ffa451, #fdba74);
+}
+
+.js-analytics-usage-request-types [data-type="document"] {
+    --request-color: linear-gradient(90deg, #14b8a6, #5eead4);
+}
+
+.js-analytics-usage-request-types [data-type="other"] {
+    --request-color: linear-gradient(90deg, #a78bfa, #c4b5fd);
+}
+
+
+
+.sai-heatmap__legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+
+
+/* *********************************
+ * Common Heatmap
+ * ********************************* */
+
+.sai-heatmap {
+    --heatmap-columns: 24;
+    --heatmap-label-width: 48px;
+    --heatmap-cell-size: 14px;
+    --heatmap-gap: 4px;
+
+    --heatmap-level-0: #eee9fa;
+    --heatmap-level-1: #ddd0fa;
+    --heatmap-level-2: #b99af7;
+    --heatmap-level-3: #9260ef;
+    --heatmap-level-4: #773df9;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* 가로 스크롤 영역 */
+.sai-heatmap__scroll {
+    overflow-x: auto;
+}
+
+/* 시간 및 날짜별 공통 Grid */
+.sai-heatmap__hours,
+.sai-heatmap__row {
+    display: grid;
+    grid-template-columns:
+        var(--heatmap-label-width)
+        repeat(
+            var(--heatmap-columns),
+            minmax(var(--heatmap-cell-size), 1fr)
+        );
+    gap: var(--heatmap-gap);
+    align-items: center;
+    min-width: calc(
+        var(--heatmap-label-width) +
+        var(--heatmap-columns) *
+        (var(--heatmap-cell-size) + var(--heatmap-gap))
+    );
+}
+
+/* 시간 라벨 영역 */
+.sai-heatmap__hours {
+    margin-bottom: 8px;
+}
+
+/* 날짜 라벨만큼 빈 공간 확보 */
+.sai-heatmap__hours::before {
+    content: '';
+}
+
+/* 시간 라벨 */
+.sai-heatmap__hour {
+    min-width: 0;
+    font-size: 10px;
+    white-space: nowrap;
+    color: #9699a2;
+}
+
+/* Heatmap 본문 */
+.sai-heatmap__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--heatmap-gap);
+}
+
+/* 날짜 라벨 */
+.sai-heatmap__label {
+    font-size: 11px;
+    white-space: nowrap;
+    color: #9699a2;
+}
+
+/* Heatmap 셀 */
+.sai-heatmap__cell {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 4px;
+    transition: opacity 0.2s;
+}
+
+.sai-heatmap__cell:hover {
+    opacity: 0.65;
+}
+
+/* 데이터에 따른 색상 단계 */
+.sai-heatmap [data-level="0"] {
+    background-color: var(--heatmap-level-0);
+}
+
+.sai-heatmap [data-level="1"] {
+    background-color: var(--heatmap-level-1);
+}
+
+.sai-heatmap [data-level="2"] {
+    background-color: var(--heatmap-level-2);
+}
+
+.sai-heatmap [data-level="3"] {
+    background-color: var(--heatmap-level-3);
+}
+
+.sai-heatmap [data-level="4"] {
+    background-color: var(--heatmap-level-4);
+}
+
+/* 범례 영역 */
+.sai-heatmap__legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    font-size: 11px;
+    color: #9699a2;
+}
+
+/* 범례 색상 그룹 */
+.sai-heatmap__legend-colors {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* 범례 색상 셀 */
+.sai-heatmap__legend-colors > span {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .sai-heatmap {
+    --heatmap-level-0: #292435;
+    --heatmap-level-1: #3e2c62;
+    --heatmap-level-2: #56358e;
+    --heatmap-level-3: #7041c7;
+    --heatmap-level-4: #9868ff;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .sai-heatmap {
+        --heatmap-label-width: 40px;
+        --heatmap-cell-size: 12px;
+        --heatmap-gap: 3px;
+    }
+}

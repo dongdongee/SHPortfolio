@@ -102,7 +102,7 @@ class OverviewKpi {
         };
 
         // KPI 카드 조회
-        const cards = this.section.querySelectorAll('.kpi-card');
+        const cards = this.section.querySelectorAll('.sai-kpi-card');
 
         for (const card of cards) {
             const metric = card.dataset.metric;
@@ -121,7 +121,7 @@ class OverviewKpi {
                 : null;
 
             // KPI 대표값 표시
-            const valueEl = card.querySelector('.kpi-card__value');
+            const valueEl = card.querySelector('.sai-kpi-card__value');
 
             if (valueEl) {
                 valueEl.textContent =
@@ -145,7 +145,7 @@ class OverviewKpi {
 
             // 공통 미니차트 클래스 호출
             const canvas = card.querySelector(
-                '.kpi-card__chart canvas'
+                '.sai-kpi-card__chart canvas'
             );
 
             if (canvas) {
@@ -164,7 +164,7 @@ class OverviewKpi {
      * @returns {void}
      */
     renderChange(card, current, previous, isStatus) {
-        const changeEl = card.querySelector('.kpi-card__change');
+        const changeEl = card.querySelector('.sai-kpi-card__change');
 
         if (!changeEl) return;
 

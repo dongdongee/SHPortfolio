@@ -307,7 +307,7 @@ class AnalyticsUsageKpi {
         // 최근 7일 KPI 집계
         const current = this.getMetrics(currentDays);
 
-        const cards = this.section.querySelectorAll('.kpi-card');
+        const cards = this.section.querySelectorAll('.sai-kpi-card');
 
         for (const card of cards) {
             const metric = card.dataset.metric;
@@ -332,7 +332,7 @@ class AnalyticsUsageKpi {
             const isTime = metric === 'responseTime';
 
             // 1. KPI 대표값 표시
-            const valueEl = card.querySelector('.kpi-card__value');
+            const valueEl = card.querySelector('.sai-kpi-card__value');
 
             if (valueEl) {
                 if (value === null) {
@@ -347,7 +347,7 @@ class AnalyticsUsageKpi {
             }
 
             // 2. 선택일 vs 7일 전 증감률
-            const changeEl = card.querySelector('.kpi-card__change');
+            const changeEl = card.querySelector('.sai-kpi-card__change');
 
             if (changeEl) {
                 changeEl.classList.remove(
@@ -395,7 +395,7 @@ class AnalyticsUsageKpi {
 
             // 4. 공통 SaiMiniChart 호출
             const canvas = card.querySelector(
-                '.kpi-card__chart canvas'
+                '.sai-kpi-card__chart canvas'
             );
 
             if (canvas) {
@@ -566,49 +566,63 @@ class AnalyticsUsageModel {
      * @param {Array<Object>} modelData - 모델별 집계 데이터
      * @returns {void}
      */
-    renderLegend(modelData) {
-        const legend = this.section.querySelector(
-            '.js-usage-model-legend'
-        );
+    /**
+ * 모델별 HTML 라벨 렌더링
+ *
+ * @param {Array<Object>} modelData - 모델별 집계 데이터
+ * @returns {void}
+ */
+renderLegend(modelData) {
+    const legend = this.section.querySelector(
+        '.js-usage-model-legend'
+    );
 
-        if (!legend) return;
+    if (!legend) return;
 
-        // 기존 목록 제거 (날짜 변경 시 중복 방지)
-        legend.replaceChildren();
+    // 기존 목록 제거 (날짜 변경 시 중복 방지)
+    legend.replaceChildren();
 
-        for (const model of modelData) {
-            // 모델별 목록 아이템
-            const item = document.createElement('li');
-            item.className = 'sai-chart-legend__item';
+    for (const model of modelData) {
+        // 모델별 목록 아이템
+        const item = document.createElement('li');
+        item.className = 'sai-chart-legend__item';
 
-            // 색상 + 모델명
-            const name = document.createElement('span');
-            name.className = 'sai-chart-legend__name';
+        // 모델명 + 사용 비율 그룹
+        const info = document.createElement('div');
+        info.className = 'sai-chart-legend__info';
 
-            const color = document.createElement('span');
-            color.className = 'sai-chart-legend__color';
-            color.style.backgroundColor = model.color;
+        // 색상 + 모델명
+        const name = document.createElement('span');
+        name.className = 'sai-chart-legend__name';
 
-            const label = document.createElement('span');
-            label.textContent = model.name;
+        const color = document.createElement('span');
+        color.className = 'sai-chart-legend__color';
+        color.style.backgroundColor = model.color;
 
-            name.append(color, label);
+        const label = document.createElement('span');
+        label.textContent = model.name;
 
-            // 요청 수
-            const requests = document.createElement('span');
-            requests.className = 'sai-chart-legend__requests';
-            requests.textContent = model.requests.toLocaleString('ko-KR');
+        name.append(color, label);
 
-            // 사용 비율
-            const percent = document.createElement('span');
-            percent.className = 'sai-chart-legend__percent';
-            percent.textContent = `${model.percent.toFixed(1)}%`;
+        // 사용 비율
+        const percent = document.createElement('strong');
+        percent.className = 'sai-chart-legend__percent';
+        percent.textContent = `${model.percent.toFixed(1)}%`;
 
-            item.append(name, requests, percent);
-            legend.append(item);
-        }
+        // 요청 수
+        const requests = document.createElement('span');
+        requests.className = 'sai-chart-legend__requests';
+        requests.textContent =
+            `${model.requests.toLocaleString('ko-KR')} requests`;
+
+        // 모델명과 사용 비율 그룹화
+        info.append(name, percent);
+
+        // 최종 마크업 구성
+        item.append(info, requests);
+        legend.append(item);
     }
-
+}
     /**
      * Usage by Model 렌더링
      *
@@ -640,9 +654,6 @@ class AnalyticsUsageModel {
     }
 }
 
-
-
-
 /* *********************************
  * Analytics Initialize
  * ********************************* */
@@ -651,7 +662,7 @@ class AnalyticsUsageModel {
  * Analytics Usage 초기화
  *
  * @description
- * - KPI, Trend, Model 영역 확인
+ * - KPI, Trend, Model, Request Types, Heatmap 영역 확인
  * - 각 클래스 인스턴스 생성
  * - 캘린더를 한 번만 초기화
  * - 날짜 변경 시 모든 차트 갱신
@@ -661,7 +672,7 @@ class AnalyticsUsageModel {
 function initUsage() {
     // KPI 영역
     const kpiSection = document.querySelector(
-        '.kpi-card'
+        '.sai-content-grid--kpi'
     );
 
     // Requests & Tokens Trend 영역
@@ -672,6 +683,16 @@ function initUsage() {
     // Usage by Model 영역
     const modelSection = document.querySelector(
         '.js-analytics-usage-model'
+    );
+
+    // Request Types 영역
+    const requestTypesSection = document.querySelector(
+        '.js-analytics-usage-request-types'
+    );
+
+    // Activity Heatmap 영역
+    const heatmapSection = document.querySelector(
+        '.js-analytics-usage-heatmap'
     );
 
     // KPI 인스턴스
@@ -689,8 +710,24 @@ function initUsage() {
         ? new AnalyticsUsageModel(modelSection)
         : null;
 
+    // 요청 유형별 사용량 인스턴스
+    const usageRequestTypes = requestTypesSection
+        ? new AnalyticsUsageRequestTypes(requestTypesSection)
+        : null;
+
+    // Heatmap 인스턴스
+    const usageHeatmap = heatmapSection
+        ? new AnalyticsUsageHeatmap(heatmapSection)
+        : null;
+
     // 표시할 영역이 없다면 초기화 중단
-    if (!usageKpi && !usageTrend && !usageModel) return;
+    if (
+        !usageKpi &&
+        !usageTrend &&
+        !usageModel &&
+        !usageRequestTypes &&
+        !usageHeatmap
+    ) return;
 
     // 공통 캘린더 초기화
     initAnalyticsCalendar(({
@@ -713,8 +750,161 @@ function initUsage() {
         // 모델별 도넛 차트 렌더링
         usageModel?.render(currentDays);
 
+        // 요청 유형별 프로그레스 바 렌더링
+        usageRequestTypes?.render(currentDays);
+
+// 시간대별 Heatmap 렌더링
+        usageHeatmap?.render(currentDays);
+
+        console.log('1. Heatmap 영역:', heatmapSection);
+        console.log('2. Heatmap 인스턴스:', usageHeatmap);
+
     }).catch(console.error);
 }
 
-// Analytics Usage 실행
-initUsage();
+
+/**
+ * 요청 유형별 사용량
+ *
+ * @description
+ * - 최근 7일간 유형별 요청 수 집계
+ * - 전체 요청 대비 유형별 비율 계산
+ * - 공통 SaiProgress 클래스 재사용
+ */
+class AnalyticsUsageRequestTypes {
+    /**
+     * @param {HTMLElement} section - 요청 유형별 사용량 영역
+     */
+    constructor(section) {
+        this.section = section;
+    }
+
+    /**
+     * 요청 유형별 사용량 렌더링
+     *
+     * @param {Array<Object>} currentDays - 최근 7일 데이터
+     * @returns {void}
+     */
+    render(currentDays) {
+        if (!this.section) return;
+
+        // 유형별 요청 수를 누적할 객체
+        const requestsByType = {
+            chat: 0,
+            image: 0,
+            code: 0,
+            document: 0,
+            other: 0
+        };
+
+        // 전체 요청 수
+        let totalRequests = 0;
+
+        // 최근 7일 데이터 순회
+        for (const day of currentDays) {
+            // 전체 요청 수 누적
+            totalRequests += day.requests?.total ?? 0;
+
+            // 유형별 요청 데이터
+            const types = day.requests?.types ?? {};
+
+            // 유형별 요청 수 누적
+            for (const type of Object.keys(requestsByType)) {
+                requestsByType[type] += types[type] ?? 0;
+            }
+        }
+
+        // 유형별 마크업 요소
+        const items = this.section.querySelectorAll('[data-type]');
+
+        items.forEach((item) => {
+            // HTML의 data-type 속성
+            const type = item.dataset.type;
+
+            // 해당 유형의 요청 수
+            const count = requestsByType[type] ?? 0;
+
+            // 전체 요청 대비 비율 계산
+            const percent = totalRequests > 0
+                ? count / totalRequests * 100
+                : 0;
+
+            // 요청 수 출력
+            const countEl = item.querySelector('.js-request-count');
+
+            if (countEl) {
+                countEl.textContent = count.toLocaleString('ko-KR');
+            }
+
+            // 공통 프로그레스 바 렌더링
+            const progress = new SaiProgress(
+                item,
+                '.js-request-percent'
+            );
+
+            progress.render(percent);
+        });
+    }
+}
+
+
+
+/**
+ * Analytics 시간대별 요청 Heatmap
+ *
+ * @description
+ * - 최근 7일 데이터 추출
+ * - 날짜 및 시간대별 요청 수 가공
+ * - 공통 SaiHeatmap 클래스 호출
+ */
+class AnalyticsUsageHeatmap {
+    /**
+     * @param {HTMLElement} section - Heatmap 섹션
+     */
+    constructor(section) {
+        this.section = section;
+
+        const element = section.querySelector('.sai-heatmap');
+
+        this.heatmap = element
+            ? new SaiHeatmap(element)
+            : null;
+    }
+    /**
+     * 시간대별 Heatmap 렌더링
+     *
+     * @param {Array<Object>} currentDays - 최근 7일 데이터
+     * @returns {void}
+     */
+    render(currentDays) {
+        if (!this.heatmap) return;
+
+        // 00:00 ~ 23:00 시간 라벨 생성
+        const columns = Array.from(
+            { length: 24 },
+            (_, index) => {
+                return `${String(index).padStart(2, '0')}:00`;
+            }
+        );
+
+        // 날짜별 시간대 데이터 가공
+        const rows = currentDays.map(day => {
+            return {
+                label: day.date.slice(5),
+                values: Array.from(
+                    { length: 24 },
+                    (_, index) => day.requests?.byHour?.[index] ?? 0
+                )
+            };
+        });
+
+        // 공통 Heatmap 렌더링
+        this.heatmap.render(columns, rows);
+    }
+}
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    initUsage();
+});
+

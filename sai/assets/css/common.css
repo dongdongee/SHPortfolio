@@ -709,7 +709,7 @@ html[data-theme="dark"] {
                 .sai-content__body{
                     display: flex;
                     flex-direction: column;
-                    gap: calc(2 * var(--space));  
+                    gap: calc(4 * var(--space));  
                     flex: 1;
                     min-width: 0;
                     min-height: 0;

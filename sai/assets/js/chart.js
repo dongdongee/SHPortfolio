@@ -56,7 +56,7 @@ class SaiMiniChart {
         if (!numbers.length) return;
 
         // KPI 카드의 data-color 속성 읽기
-        const card = this.canvas.closest('.kpi-card');
+        const card = this.canvas.closest('.sai-kpi-card');
         const color = card?.dataset.color ?? 'purple';
 
         // 차트 색상 정의
@@ -419,7 +419,6 @@ class SaiDoughnutChart {
 
             data: {
                 labels,
-
                 datasets: [{
                     data: values,
                     backgroundColor: colors,
@@ -431,10 +430,11 @@ class SaiDoughnutChart {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-
+                layout: {
+                    padding: 4
+                },
                 // 도넛 중앙 구멍 크기
-                cutout: '72%',
-
+                cutout: '62%',
                 plugins: {
                     legend: {
                         display: false
@@ -448,7 +448,6 @@ class SaiDoughnutChart {
                                     (sum, item) => sum + item,
                                     0
                                 );
-
                                 const percent = total > 0
                                     ? value / total * 100
                                     : 0;
@@ -460,5 +459,146 @@ class SaiDoughnutChart {
                 }
             }
         });
+    }
+}
+
+
+
+/**
+ * 공통 Heatmap 클래스
+ *
+ * @description
+ * - CSS Grid 기반 Heatmap
+ * - 데이터 최댓값 기준 색상 단계 계산
+ * - 시간 및 날짜 라벨 동적 생성
+ * - 데이터 변경 시 기존 셀 초기화
+ */
+class SaiHeatmap {
+    /**
+     * @param {HTMLElement} element - Heatmap 영역
+     */
+constructor(element) {
+    this.element = element;
+    this.hours = element.querySelector('.sai-heatmap__hours');
+    this.body = element.querySelector('.sai-heatmap__body');
+}
+
+    /**
+     * 전체 데이터 중 최댓값 반환
+     *
+     * @param {Array<Object>} rows - Heatmap 데이터
+     * @returns {number} 최댓값
+     */
+    getMaxValue(rows) {
+        const values = rows.flatMap(row => row.values);
+
+        return Math.max(0, ...values);
+    }
+
+    /**
+     * 데이터 값에 따른 색상 단계 반환
+     *
+     * @param {number} value - 현재 값
+     * @param {number} maxValue - 전체 최댓값
+     * @returns {number} 색상 단계 (0~4)
+     */
+    getLevel(value, maxValue) {
+        if (value <= 0 || maxValue <= 0) {
+            return 0;
+        }
+
+        return Math.min(
+            4,
+            Math.ceil((value / maxValue) * 4)
+        );
+    }
+
+    /**
+     * 시간 라벨 생성
+     *
+     * @param {Array<string>} columns - 시간 라벨
+     * @returns {void}
+     */
+    renderHours(columns) {
+        this.hours.replaceChildren();
+
+        columns.forEach((label, index) => {
+            const hour = document.createElement('span');
+
+            hour.className = 'sai-heatmap__hour';
+
+            // 6시간 간격으로 시간 표시
+            if (index % 6 === 0) {
+                hour.textContent = label;
+            }
+
+            this.hours.appendChild(hour);
+        });
+    }
+
+    /**
+     * Heatmap 렌더링
+     *
+     * @param {Array<string>} columns - 가로축 라벨
+     * @param {Array<Object>} rows - 날짜별 데이터
+     * @returns {void}
+     */
+    render(columns, rows) {
+        if (!this.hours || !this.body) return;
+
+        // 가로축 개수 설정
+        this.element.style.setProperty(
+            '--heatmap-columns',
+            columns.length
+        );
+
+        // 기존 데이터 초기화
+        this.body.replaceChildren();
+
+        // 시간 라벨 생성
+        this.renderHours(columns);
+
+        // 전체 데이터 최댓값
+        const maxValue = this.getMaxValue(rows);
+
+        const fragment = document.createDocumentFragment();
+
+        rows.forEach(row => {
+            const rowElement = document.createElement('div');
+            rowElement.className = 'sai-heatmap__row';
+
+            // 날짜 라벨
+            const label = document.createElement('span');
+            label.className = 'sai-heatmap__label';
+            label.textContent = row.label;
+
+            rowElement.appendChild(label);
+
+            // 시간대별 셀 생성
+            columns.forEach((column, index) => {
+                const value = row.values[index] ?? 0;
+                const level = this.getLevel(value, maxValue);
+
+                const cell = document.createElement('span');
+
+                cell.className = 'sai-heatmap__cell';
+                cell.dataset.level = level;
+
+                // 툴팁 및 접근성 안내
+                const description =
+                    `${row.label} ${column} · ` +
+                    `${value.toLocaleString()} requests`;
+
+                cell.title = description;
+                cell.setAttribute('role', 'img');
+                cell.setAttribute('aria-label', description);
+
+                rowElement.appendChild(cell);
+            });
+
+            fragment.appendChild(rowElement);
+        });
+
+        this.body.appendChild(fragment);
     }
 }
