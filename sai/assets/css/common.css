@@ -465,7 +465,7 @@ html[data-theme="dark"] {
         }
     }
     &.sai-mark--square{
-        border-radius: var(--radius-md);
+        border-radius: var(--radius-sm);
     }
 }
 
@@ -639,7 +639,7 @@ html[data-theme="dark"] {
    메인컨텐츠 레이아웃 디테일
 ======================================== */
 .sai-content{
-    display: flex;
+    display: block;
     min-width: 0;
     min-height: 0;
     max-height: 100vh;
@@ -748,7 +748,59 @@ html[data-theme="dark"] {
                             line-height: 1;
                         }
                     }
-                    
+                        .sai-progress__sub{
+                            display: flex;
+                            flex-direction: column;
+                            gap: calc(5 * var(--space));
+                            .sai-progress__track{
+                                display: block;
+                                width: 100%;
+                                height: 16px;
+                                background: var(--color-bg-subtle);
+                                border-radius: 100px;
+                                .sai-progress__bar{
+                                    width: var(--progress, 0%);
+                                    height: 100%;
+                                    background: var(--color-primary-muted);
+                                    border-radius: inherit;
+                                    transition: width 0.3s ease;
+                                }
+                            }
+                            .sai-progress__sub--box{
+                                flex: 1;
+                                display: flex;
+                                flex-direction: row;
+                                align-items: center;
+                                gap: calc(2 * var(--space));
+                                --progress-color: var(
+                                    --request-color,
+                                    var(--project-color, var(--color-primary-muted))
+                                );
+                                &:has(.sai-mark--gray) {
+                                    --progress-color: #94a3b8;
+                                }
+
+                                &:has(.sai-mark--orange) {
+                                    --progress-color: #ffa451;
+                                }
+
+                                &:has(.sai-mark--yellow) {
+                                    --progress-color: #facc15;
+                                }
+
+                                &:has(.sai-mark--pink) {
+                                    --progress-color: #ec4899;
+                                }
+                                .sai-progress__bar {
+                                    background: var(--progress-color);
+                                }
+                                .sai-progress__model{
+                                    font-size: var(--font-size-sm);
+                                    font-weight: var(--font-weight-medium);
+                                    min-width: 80px;
+                                }
+                            }
+                        }
                 }
             }
         }

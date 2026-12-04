@@ -1,11 +1,4 @@
 
-
-
-    
-
-
-
-
 .analytics-date-picker {
     position: relative;
     display: inline-flex;
@@ -185,58 +178,6 @@
                     }
                     .sai-card__content--bottom{
                         padding: 0 calc(2 * var(--space)) 0;
-                        .sai-progress__sub{
-                            display: flex;
-                            flex-direction: column;
-                            gap: calc(5 * var(--space));
-                            padding-top: calc(2 * var(--space));
-                            .sai-progress__sub--box{
-                                flex: 1;
-                                display: flex;
-                                flex-direction: row;
-                                align-items: center;
-                                gap: calc(2 * var(--space));
-                                --model-color: var(--color-primary-muted)!important;
-                                &:has(.sai-mark--gray) {
-                                    --model-color: #94a3b8!important;
-                                }
-
-                                &:has(.sai-mark--orange) {
-                                    --model-color: #ffa451!important;
-                                }
-
-                                &:has(.sai-mark--yellow) {
-                                    --model-color: #facc15!important;
-                                }
-
-                                &:has(.sai-mark--pink) {
-                                    --model-color: #ec4899!important;
-                                }
-
-                                .sai-progress__bar {
-                                    background: var(--model-color)!important;
-                                }
-                                .sai-progress__model{
-                                    font-size: var(--font-size-sm);
-                                    font-weight: var(--font-weight-medium);
-                                    min-width: 80px;
-                                }
-                            }
-                            .sai-progress__track{
-                                display: block;
-                                width: 100%;
-                                height: 16px;
-                                background: var(--color-bg-subtle);
-                                border-radius: 100px;
-                                .sai-progress__bar{
-                                    width: var(--progress, 0%);
-                                    height: 100%;
-                                    background: var(--color-primary-muted);
-                                    border-radius: inherit;
-                                    transition: width 0.3s ease;
-                                }
-                            }
-                        }
                     }
                 }
             }
@@ -314,28 +255,59 @@
                     min-height: 0;
                     flex: 1;
                     overflow-y: auto;
-                    .sai-content-list__item{
-                        display: grid;
-                        grid-template-columns:
-                        minmax(0, 1fr)  /* # */
-                        minmax(0, 8fr)  /* Project */
-                        minmax(0, 4fr)  /* Members */
-                        minmax(0, 2fr)  /* Updated */
-                        minmax(0, 2fr); /* Status */
+                    &.sai-content-card__list--type01{
+                        .sai-list__item{
+                            display: grid;
+                            grid-template-columns:
+                            minmax(0, 1fr)
+                            minmax(0, 8fr)
+                            minmax(0, 4fr)
+                            minmax(0, 2fr)
+                            minmax(0, 2fr);
+                        }
+                    }
+                    &.sai-content-card__list--type02{
+                        .sai-list__item{
+                            display: grid;
+                            grid-template-columns:
+                            minmax(0, 5fr)
+                            minmax(0, 7fr)
+                            minmax(0, 2fr)
+                            minmax(0, 2fr); /* Status */
+                        }
+                    }
+                    &.sai-content-card__list--type03{
+                        .sai-list__item{
+                            display: grid;
+                            grid-template-columns:
+                            minmax(0, 1fr)
+                            minmax(0, 4fr)
+                            minmax(0, 2fr)
+                            minmax(0, 2fr)
+                            minmax(0, 5fr);
+                        }
+                    }
+                    &.sai-content-card__list--type04{
+                        .sai-list__item{
+                            display: grid;
+                            grid-template-columns:
+                            minmax(0, 4fr)
+                            minmax(0, 2fr)
+                            minmax(0, 4fr)
+                            minmax(0, 3fr)
+                            minmax(0, 3fr);
+                        }
+                    }
+                    .sai-list__item{
                         padding: calc(3 * var(--space)) 0;
                         border-bottom: 1px solid var(--color-border);
-                        &.sai-content-list__item--title{
-                            font-size: var(--font-size-md);
+                        font-size: var(--font-size-md);
+                        &.sai-list__item--title{
                             color: var(--color-text-secondary);
                             border-bottom: none;
                             background-color: var(--color-bg-subtle);
                             border-radius: var(--radius-sm);
                             padding: calc(2 * var(--space)) 0;
-                        }
-                        .sai-content-list__number{
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
                         }
                         &:last-child{
                             border-bottom: none;
@@ -358,7 +330,7 @@
                                 height: 22px;
                             }
                         }
-                        .sai-content-list__project{
+                        .sai-list__row-02{
                             display: flex;
                             flex-direction: row;
                             justify-content: flex-start;
@@ -377,21 +349,50 @@
                                 color: var(--color-text-secondary);
                             }
                         }
-                        .sai-content-list__members{
+                        .sai-list__row-03{
                             display: flex;
                             align-items: center;
                             justify-content: flex-start;
                             gap: var(--space);
                         }
-                        .sai-content-list__updated{
+                        .sai-list__row-04{
                             display: flex;
                             align-items: center;
                             justify-content: flex-start;
                         }
-                        .sai-content-list__status{
+                        .sai-list__row-02{
                             display: flex;
                             align-items: center;
                             justify-content: flex-start;
+                            flex-wrap: wrap;
+                            flex-direction: row;
+                            .sai-content-list__status {
+                                flex-shrink: 0;
+                                white-space: nowrap;
+                            }
+                            .sai-progress__sub {
+                                flex: 1;
+                                min-width: 0;
+                            }
+                        }
+                        .sai-list__row{
+                            display: flex;
+                            align-items: center;
+                            justify-content: flex-start;
+                            flex-wrap: wrap;
+                            flex-direction: row;
+                            gap: calc(4 * var(--space));
+                            &.sai-list__row--center{
+                                justify-content: center;
+                            }
+                            .sai-content-list__status {
+                                flex-shrink: 0;
+                                white-space: nowrap;
+                            }
+                            .sai-progress__sub {
+                                flex: 1;
+                                min-width: 0;
+                            }
                         }
                     }
                 }
@@ -399,7 +400,7 @@
                     display: grid;
                     grid-template-columns: repeat(3, 2fr);
                     gap: calc(2*var(--space));
-                    .sai-content-list__item{
+                    .sai-list__item{
                         display: flex;
                         flex-direction: row;
                         align-items: center;
@@ -435,97 +436,10 @@
 
 
 
+
 /* *********************************
- * Analytics Request Types
+ * Common Heatmap
  * ********************************* */
-
-/* 항목 간격 */
-.js-analytics-usage-request-types .sai-progress__sub + .sai-progress__sub {
-    margin-top: 12px;
-}
-
-/* 아이콘 / 유형명 / 프로그레스 바 / 요청 수 / 비율 */
-.js-analytics-usage-request-types .sai-progress__sub--box {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: calc(3*var(--space));
-}
-
-/* 아이콘 영역 */
-.js-analytics-usage-request-types .sai-mark {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-}
-
-/* 유형명 */
-.js-analytics-usage-request-types .sai-progress__model {
-    font-size: 13px;
-    font-weight: 500;
-    white-space: nowrap;
-}
-
-/* 프로그레스 바 배경 */
-.js-analytics-usage-request-types .sai-progress__track {
-    position: relative;
-    width: 100%;
-    height: 16px;
-    background-color: rgba(150, 153, 162, 0.1);
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-/* 프로그레스 바 */
-.js-analytics-usage-request-types .sai-progress__bar {
-    width: var(--progress, 0%);
-    height: 100%;
-    border-radius: 4px;
-    background: var(--request-color);
-    transition: width 0.4s ease;
-}
-
-/* 요청 수 및 비율 */
-.js-analytics-usage-request-types .sai-progress__count,
-.js-analytics-usage-request-types .sai-progress__model-percent {
-    font-size: 13px;
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-/* 요청 수 */
-.js-analytics-usage-request-types .sai-progress__count {
-    font-weight: 600;
-}
-
-/* 비율 */
-.js-analytics-usage-request-types .sai-progress__model-percent {
-    color: #9699a2;
-}
-
-/* 유형별 프로그레스 바 색상 */
-.js-analytics-usage-request-types [data-type="chat"] {
-    --request-color: linear-gradient(90deg, #773df9, #a78bfa);
-}
-
-.js-analytics-usage-request-types [data-type="image"] {
-    --request-color: linear-gradient(90deg, #5998ff, #93c5fd);
-}
-
-.js-analytics-usage-request-types [data-type="code"] {
-    --request-color: linear-gradient(90deg, #ffa451, #fdba74);
-}
-
-.js-analytics-usage-request-types [data-type="document"] {
-    --request-color: linear-gradient(90deg, #14b8a6, #5eead4);
-}
-
-.js-analytics-usage-request-types [data-type="other"] {
-    --request-color: linear-gradient(90deg, #a78bfa, #c4b5fd);
-}
 
 
 
@@ -535,12 +449,6 @@
     justify-content: flex-end;
     gap: 8px;
 }
-
-
-
-/* *********************************
- * Common Heatmap
- * ********************************* */
 
 .sai-heatmap {
     --heatmap-columns: 24;
@@ -685,11 +593,18 @@
     --heatmap-level-4: #9868ff;
 }
 
-/* Mobile */
-@media (max-width: 767px) {
-    .sai-heatmap {
-        --heatmap-label-width: 40px;
-        --heatmap-cell-size: 12px;
-        --heatmap-gap: 3px;
+
+
+.js-project-item {
+    .sai-mark {
+        --mark-color: var(--project-color);
+        --mark-bg: color-mix(
+            in srgb,
+            var(--project-color) 12%,
+            transparent
+        );
+    }
+
+    .sai-progress__sub--box {
     }
 }

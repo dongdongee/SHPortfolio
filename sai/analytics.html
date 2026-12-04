@@ -135,7 +135,7 @@ Playground	Playground	Experiment with features in a sandbox.
                             </div>
                         </div>
                         <section class="sai-content-grid sai-content-grid--kpi">
-                            <article class="sai-kpi-card" data-chart="mini" data-source="usage" data-metric="requests" data-color="purple">
+                            <article class="sai-kpi-card" data-chart="mini" data-source="usage" data-metric="requests">
                                 <div class="sai-kpi-card__body">
                                     <div class="sai-kpi-card__mark">
                                         <span class="sai-mark sai-mark--lg sai-mark--purple sai-mark--square">
@@ -258,8 +258,8 @@ Playground	Playground	Experiment with features in a sandbox.
                                     </div>
                                 </div>
                             </article>
-                            <article class="sai-content-card js-analytics-usage-model">
-                                <div class="sai-content__body sai-content__body--padding sai-content__body--doughnuts">
+                            <article class="sai-content-card js-analytics-usage-model sai-content__body--doughnuts">
+                                <div class="sai-content__body sai-content__body--padding">
                                     <div class="sai-card__title sai-card__title--flex">
                                         <span class="sai-nav__ico sai-ico__title">
                                             <svg class="sai-icon" aria-hidden="true">
@@ -278,121 +278,52 @@ Playground	Playground	Experiment with features in a sandbox.
                             </article>
                         </section>
                         <section class="sai-content-grid  sai-content-grid--4-6">
-                            <article class="sai-content-card js-analytics-usage-request-types">
-                                <div class="sai-content__body sai-content__body--padding sai-content__body--doughnuts">
+                            <article class="sai-content-card sai-progress-bar__graph">
+                                <div class="sai-content__body sai-content__body--padding">
                                     <div class="sai-card__title sai-card__title--flex">
                                         <span class="sai-nav__ico sai-ico__title">
                                             <svg class="sai-icon" aria-hidden="true">
                                                 <use href="/sai/assets/images/svg_ico.svg#ico_overview"></use>
                                             </svg>
                                         </span>
-                                        <h2 class="sai-card__title-text">Model Usage Distribution</h2>
+                                        <h2 class="sai-card__title-text">Request Types</h2>
                                     </div>
-                                    <div class="sai-content__body sai-content__body--padding sai-content__body--line">
-                                        <div class="sai-progress__sub" data-type="chat">
-                                            <div class="sai-progress__sub--box" >
-                                                <span class="sai-mark sai-mark--gray sai-mark--square">
+
+                                    <ul class="sai-content-card__list sai-content-card__list--type02 js-request-type-list">
+                                        <li class="sai-list__item js-request-type-item">
+                                            <span class="sai-list__row sai-list__row-01">
+                                                <span class="sai-mark sai-mark--square">
                                                     <span class="sai-button__ico sai-nav__ico">
                                                         <svg class="sai-icon" aria-hidden="true">
-                                                            <use href="/sai/assets/images/svg_ico.svg#ico_chat"></use>
+                                                            <use class="js-request-icon" href=""></use>
                                                         </svg>
                                                     </span>
                                                 </span>
-                                                <div class="sai-progress__model">
-                                                    <span>Chat</span>
+                                                <span class="sai-content-card-title js-request-name"></span>
+                                            </span>
+
+                                            <div class="sai-list__row sai-list__row-02">
+                                                <div class="sai-progress__sub">
+                                                    <div class="sai-progress__sub--box">
+                                                        <div class="sai-progress__track">
+                                                            <div class="sai-progress__bar sai-progress__bar--total" style="--progress: 0%;">
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                                <div class="sai-progress__track">
-                                                    <div class="sai-progress__bar sai-progress__bar--total"
-                                                        style="--progress: 0%;"></div>
-                                                </div>
-                                                <span class="sai-progress__count js-request-count">—</span>
-                                                <span class="sai-progress__model-percent js-request-percent">—</span>
                                             </div>
-                                        </div>
-                                        <div class="sai-progress__sub" data-type="image">
-                                            <div class="sai-progress__sub--box" >
-                                                <span class="sai-mark sai-mark--gray sai-mark--square">
-                                                    <span class="sai-button__ico sai-nav__ico">
-                                                        <svg class="sai-icon" aria-hidden="true">
-                                                            <use href="/sai/assets/images/svg_ico.svg#ico_img"></use>
-                                                        </svg>
-                                                    </span>
-                                                </span>
-                                                <div class="sai-progress__model">
-                                                    <span>Image</span>
-                                                </div>
-                                                <div class="sai-progress__track">
-                                                    <div class="sai-progress__bar sai-progress__bar--total"
-                                                        style="--progress: 0%;"></div>
-                                                </div>
-                                                <span class="sai-progress__count js-request-count">—</span>
-                                                <span class="sai-progress__model-percent js-request-percent">—</span>
-                                            </div>
-                                        </div>
-                                        <div class="sai-progress__sub" data-type="code">
-                                            <div class="sai-progress__sub--box" >
-                                                <span class="sai-mark sai-mark--gray sai-mark--square">
-                                                    <span class="sai-button__ico sai-nav__ico">
-                                                        <svg class="sai-icon" aria-hidden="true">
-                                                            <use href="/sai/assets/images/svg_ico.svg#ico_code"></use>
-                                                        </svg>
-                                                    </span>
-                                                </span>
-                                                <div class="sai-progress__model">
-                                                    <span>Code</span>
-                                                </div>
-                                                <div class="sai-progress__track">
-                                                    <div class="sai-progress__bar sai-progress__bar--total"
-                                                        style="--progress: 0%;"></div>
-                                                </div>
-                                                <span class="sai-progress__count js-request-count">—</span>
-                                                <span class="sai-progress__model-percent js-request-percent">—</span>
-                                            </div>
-                                        </div>
-                                        <div class="sai-progress__sub" data-type="document">
-                                            <div class="sai-progress__sub--box" >
-                                                <span class="sai-mark sai-mark--gray sai-mark--square">
-                                                    <span class="sai-button__ico sai-nav__ico">
-                                                        <svg class="sai-icon" aria-hidden="true">
-                                                            <use href="/sai/assets/images/svg_ico.svg#ico_documents"></use>
-                                                        </svg>
-                                                    </span>
-                                                </span>
-                                                <div class="sai-progress__model">
-                                                    <span>Document</span>
-                                                </div>
-                                                <div class="sai-progress__track">
-                                                    <div class="sai-progress__bar sai-progress__bar--total"
-                                                        style="--progress: 0%;"></div>
-                                                </div>
-                                                <span class="sai-progress__count js-request-count">—</span>
-                                                <span class="sai-progress__model-percent js-request-percent">—</span>
-                                            </div>
-                                        </div>
-                                        <div class="sai-progress__sub" data-type="other">
-                                            <div class="sai-progress__sub--box" >
-                                                <span class="sai-mark sai-mark--gray sai-mark--square">
-                                                    <span class="sai-button__ico sai-nav__ico">
-                                                        <svg class="sai-icon" aria-hidden="true">
-                                                            <use href="/sai/assets/images/svg_ico.svg#ico_other"></use>
-                                                        </svg>
-                                                    </span>
-                                                </span>
-                                                <div class="sai-progress__model">
-                                                    <span>Other</span>
-                                                </div>
-                                                <div class="sai-progress__track">
-                                                    <div class="sai-progress__bar sai-progress__bar--total"
-                                                        style="--progress: 0%;"></div>
-                                                </div>
-                                                <span class="sai-progress__count js-request-count">—</span>
-                                                <span class="sai-progress__model-percent js-request-percent">—</span>
-                                            </div>
-                                        </div>
-                                    </div>
+
+                                            <span class="sai-list__row sai-list__row-03 sai-list__row--center">
+                                                <span class="sai-content-list__members js-request-count"></span>
+                                            </span>
+
+                                            <span class="sai-list__row sai-list__row-04 sai-list__row--center">
+                                                <span class="sai-content-list__status js-request-percent"></span>
+                                            </span>
+                                        </li>
+                                    </ul>
                                 </div>
                             </article>
-                            
                             <article class="sai-content-card js-analytics-usage-heatmap">
                                 <div class="sai-content__body sai-content__body--padding sai-content__body--line">
                                     <div class="sai-card__title sai-card__title--flex">
@@ -427,6 +358,135 @@ Playground	Playground	Experiment with features in a sandbox.
                                             </div>
                                         </div>
                                     </div>
+                                </div>
+                            </article>
+                        </section>
+                        <section class="sai-content-grid">
+                            <article class="sai-content-card js-analytics-usage-projects">
+                                <div class="sai-content__body sai-content__body--padding">
+
+                                    <div class="sai-card__title sai-card__title--flex">
+                                        <span class="sai-nav__ico sai-ico__title">
+                                            <svg class="sai-icon" aria-hidden="true">
+                                                <use href="/sai/assets/images/svg_ico.svg#ico_overview"></use>
+                                            </svg>
+                                        </span>
+                                        <h2 class="sai-card__title-text">Top Projects</h2>
+                                        <a href="#" role="button" class="sai-button sai-button__title">
+                                            <div>
+                                                <span class="sai-button__txt">
+                                                    View Details
+                                                    <span class="sai-nav__ico sai-nav__ico-20">
+                                                        <svg class="sai-icon" aria-hidden="true">
+                                                            <use href="/sai/assets/images/svg_ico.svg#ico_line_arrow_right"></use>
+                                                        </svg>
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <ul class="sai-content-card__list js-usage-project-list sai-content-card__list--type03">
+                                        <li class="sai-list__item sai-list__item--title">
+                                            <span class="sai-list__row sai-list__row-01 sai-list__row--center">#</span>
+                                            <span class="sai-list__row sai-list__row-02">Project</span>
+                                            <span class="sai-list__row sai-list__row-03">Requests</span>
+                                            <span class="sai-list__row sai-list__row-04">Tokens</span>
+                                            <span class="sai-list__row sai-list__row-05">Cost(USD)</span>
+                                        </li>
+                                        <li class="sai-list__item js-project-item">
+                                            <span class="sai-list__row sai-list__row-01 sai-list__row--center">
+                                                <span class="sai-content-list__number js-project-rank"></span>
+                                            </span>
+                                            <span class="sai-list__row sai-list__row-02">
+                                                <span class="sai-mark sai-mark--square">
+                                                    <span class="sai-button__ico sai-nav__ico">
+                                                        <svg class="sai-icon" aria-hidden="true">
+                                                            <use class="js-project-icon" href=""></use>
+                                                        </svg>
+                                                    </span>
+                                                </span>
+                                                <span class="sai-content-card-title js-project-name"></span>
+                                            </span>
+                                            <span class="sai-list__row sai-list__row-03">
+                                                    <span class="sai-content-list__members js-project-requests"></span>
+                                            </span>
+                                            <span class="sai-list__row sai-list__row-04">
+                                                <span class="sai-content-list__updated js-project-tokens"></span>
+                                            </span>
+                                            <span class="sai-list__row sai-list__row-05">
+                                                <span class="sai-content-list__status js-project-cost"></span>
+                                                <div class="sai-progress__sub">
+                                                    <div class="sai-progress__sub--box">
+                                                        <div class="sai-progress__track">
+                                                            <div class="sai-progress__bar sai-progress__bar--total"  style="--progress: 0%;"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </article>
+                            <article class="sai-content-card js-analytics-usage-activity">
+                                <div class="sai-content__body sai-content__body--padding">
+                                    <div class="sai-card__title sai-card__title--flex">
+                                        <span class="sai-nav__ico sai-ico__title">
+                                            <svg class="sai-icon" aria-hidden="true">
+                                                <use href="/sai/assets/images/svg_ico.svg#ico_overview"></use>
+                                            </svg>
+                                        </span>
+                                        <h2 class="sai-card__title-text">Recent Activity</h2>
+                                        <a href="#" class="sai-button sai-button__title">
+                                            <div>
+                                                <span class="sai-button__txt">
+                                                    View All
+                                                    <span class="sai-nav__ico sai-nav__ico-20">
+                                                        <svg class="sai-icon" aria-hidden="true">
+                                                            <use href="/sai/assets/images/svg_ico.svg#ico_line_arrow_right"></use>
+                                                        </svg>
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <ul class="sai-content-card__list js-usage-activity-list sai-content-card__list--type04">
+                                        <li class="sai-list__item sai-list__item--title">
+                                            <span class="sai-list__row sai-list__row-01 sai-list__row--center">Date &amp; Time</span>
+                                            <span class="sai-list__row sai-list__row-02">User</span>
+                                            <span class="sai-list__row sai-list__row-03">Type</span>
+                                            <span class="sai-list__row sai-list__row-04">Model</span>
+                                            <span class="sai-list__row sai-list__row-05">Status</span>
+                                        </li>
+                                        <li class="sai-list__item js-activity-item">
+                                            <span class="sai-list__row sai-list__row-01 sai-list__row--center">
+                                                <span class="sai-content-list__updated js-activity-time"></span>
+                                            </span>
+
+                                            <span class="sai-list__row sai-list__row-02">
+                                                <span class="sai-content-card-title js-activity-user"></span>
+                                            </span>
+
+                                            <span class="sai-list__row sai-list__row-03">
+                                                <span class="sai-mark sai-mark--square">
+                                                    <span class="sai-button__ico sai-nav__ico">
+                                                        <svg class="sai-icon" aria-hidden="true">
+                                                            <use class="js-activity-icon"></use>
+                                                        </svg>
+                                                    </span>
+                                                </span>
+                                                <span class="js-activity-type"></span>
+                                            </span>
+
+                                            <span class="sai-list__row sai-list__row-04">
+                                                <span class="sai-content-card-title js-activity-model"></span>
+                                            </span>
+
+                                            <span class="sai-list__row sai-list__row-05">
+                                                <span class="sai-content-list__status js-activity-status"></span>
+                                            </span>
+                                        </li>
+                                    </ul>
+
                                 </div>
                             </article>
                         </section>
