@@ -168,6 +168,25 @@ async function initAnalyticsCalendar(render) {
 
         onChange(selectedDates, dateStr) {
             update(dateStr);
+        },
+        onOpen: (selectedDates, dateStr, instance) => {
+            window.addEventListener('scroll', closeOnScroll, true);
+
+            function closeOnScroll(e) {
+                if (instance.calendarContainer.contains(e.target)) return;
+
+                instance.close();
+            }
+
+            instance._closeOnScroll = closeOnScroll;
+        },
+
+        onClose: (selectedDates, dateStr, instance) => {
+            window.removeEventListener(
+                'scroll',
+                instance._closeOnScroll,
+                true
+            );
         }
     });
 

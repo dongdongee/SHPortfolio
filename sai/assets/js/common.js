@@ -173,10 +173,13 @@ class AsideNavigation {
 /* *********************************
  * Menu Button
  * ********************************* */
+/* *********************************
+ * 모바일 Aside 메뉴 제어
+ * ********************************* */
 
 class MenuButton {
     constructor() {
-        this.mediaQuery = window.matchMedia('(max-width: 1280px)');
+        this.mediaQuery = window.matchMedia('(max-width: 1480px)');
 
         this.init();
     }
@@ -199,6 +202,7 @@ class MenuButton {
 
         if (setup()) return;
 
+        // Aside 마크업이 동적으로 삽입되는 경우 대응
         const observer = new MutationObserver(() => {
             if (!setup()) return;
 
@@ -212,36 +216,39 @@ class MenuButton {
     }
 
     bindEvents() {
-        // 햄버거 버튼
+        // 햄버거 버튼 클릭
         this.button.addEventListener('click', () => {
             this.toggle();
         });
 
-        // 닫기 버튼
+        // 닫기 버튼 클릭
         this.closeButton?.addEventListener('click', () => {
             this.close();
         });
+this.overlay.addEventListener('click', () => {
+    console.log('Overlay 클릭');
+    console.log(this.aside.classList.contains('is-open'));
 
-        // 오버레이
-        this.overlay.addEventListener('click', () => {
-            this.close();
-        });
+    this.close();
+});
 
-        // ESC
+        // ESC 키 입력
         document.addEventListener('keydown', (e) => {
             if (e.key !== 'Escape') return;
             if (!this.aside.classList.contains('is-open')) return;
 
             this.close();
-            this.button.focus();
         });
 
-        // 반응형
+        // 반응형 분기점 변경
         this.mediaQuery.addEventListener('change', () => {
-            this.close();
+            this.setActive(false);
         });
     }
 
+    /**
+     * 메뉴 열림 / 닫힘 전환
+     */
     toggle() {
         if (!this.mediaQuery.matches) return;
 
@@ -250,13 +257,19 @@ class MenuButton {
         this.setActive(!isActive);
     }
 
+    /**
+     * 메뉴 활성화 상태 설정
+     *
+     * @param {boolean} isActive - 메뉴 활성화 여부
+     */
     setActive(isActive) {
+        // 햄버거 아이콘 애니메이션
         this.button.classList.toggle('is-active', isActive);
+
+        // Aside 및 Overlay 활성화
         this.aside.classList.toggle('is-open', isActive);
-        this.overlay.classList.toggle('is-open', isActive);
 
-        document.body.classList.toggle('is-aside-open', isActive);
-
+        // 접근성 속성 변경
         this.button.setAttribute('aria-expanded', String(isActive));
         this.button.setAttribute(
             'aria-label',
@@ -264,10 +277,16 @@ class MenuButton {
         );
     }
 
+    /**
+     * 메뉴 닫기
+     */
     close() {
         if (!this.aside?.classList.contains('is-open')) return;
 
         this.setActive(false);
+
+        // 햄버거 버튼으로 포커스 복귀
+        this.button.focus();
     }
 }
 

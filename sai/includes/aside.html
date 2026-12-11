@@ -273,10 +273,17 @@
     </div>
 
     <div class="sai-aside__mo">
-        <button type="button" class="sai-menu-button js-menu-button" aria-label="메뉴 열기" aria-controls="saiAside" aria-expanded="false">
-            <span class="sai-menu-button__line"></span>
-            <span class="sai-menu-button__line"></span>
-            <span class="sai-menu-button__line"></span>
+        <button type="button" class="sai-hamburger js-menu-button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sai-aside__wrap">
+            <svg class="sai-hamburger__icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path class="sai-hamburger__line--top"
+                    d="M 4 5 L 20 5"/>
+                <path class="sai-hamburger__line--middle"
+                    d="M 4 12 L 20 12"/>
+                <path class="sai-hamburger__line--bottom"
+                    d="M 4 19 L 20 19"/>
+            </svg>
         </button>
         <div class="sai-aside__logo">
             <a href="/sai/" class="sai-aside__logo-link">
